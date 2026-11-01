@@ -8,7 +8,7 @@ quick presentation of my github projects and commercial projects that I have tak
 (Here is also my little frontend-tech-playground so sorry for the possible mess in the code. 😏)
 
 ## Tech stack
-- **React 18** + **TypeScript 4.9** — UI framework and typing
+- **React** + **TypeScript**
 - **Create React App** (`react-scripts`) — build / dev-server toolchain (hot reload via webpack-dev-server)
 - **react-router-dom v6** — client-side routing
 - **markdown-to-jsx**, **react-markdown**, **marked** — Markdown rendering for content pages in [public/content/](public/content/)
@@ -20,15 +20,6 @@ quick presentation of my github projects and commercial projects that I have tak
 ## Requirements
 - **Node.js 18+** and **npm 9+** (CRA 5 / react-scripts works best on these)
 - Git (for `gh-pages` deploy)
-
-## Install
-```bash
-git clone https://github.com/goorkamateusz/goorkamateusz.github.io.git
-cd goorkamateusz.github.io
-npm install
-```
-
-> ⚠️ `package.json` currently pins `react-scripts` to `^0.0.0`, which installs an empty placeholder and breaks `npm start` / `npm run build`. Restore it to `"react-scripts": "5.0.1"` before installing.
 
 ## Develop (hot reload)
 ```bash
