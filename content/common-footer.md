@@ -1,1 +1,0 @@
-This page is created with Markdown using [markdown-to-jsx](https://github.com/probablyup/markdown-to-jsx).
