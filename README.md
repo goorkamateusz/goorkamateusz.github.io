@@ -23,9 +23,12 @@ quick presentation of my github projects and commercial projects that I have tak
 
 ## Develop (hot reload)
 ```bash
-npm start
+npm run dev
 ```
 Starts the CRA dev server on [http://localhost:3000](http://localhost:3000) with Fast Refresh — file edits in [src/](src/) reload the browser automatically.
+
+### VS Code Dev Container
+Open the repository in VS Code, install the **Dev Containers** extension, then run **Dev Containers: Reopen in Container**. The container uses Node.js 20, restores dependencies with `npm ci`, and forwards the React development server from port 3000.
 
 Other useful scripts:
 ```bash

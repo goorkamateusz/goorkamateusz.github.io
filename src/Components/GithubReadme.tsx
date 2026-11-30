@@ -6,7 +6,11 @@ export function GithubReadme() {
     const [readme, setReadme]: [Readme, any] = React.useState(undefined)
 
     if (readme == undefined)
-        githubReadme.getData().then((value) => setReadme(new Readme(value)))
+        githubReadme.getData().then((value: unknown) => {
+            if (typeof value === "string") {
+                setReadme(new Readme(value))
+            }
+        })
 
     return readme && <div className="githubReadme">
         {readme.brief.map((content, i) =>

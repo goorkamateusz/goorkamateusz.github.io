@@ -1,38 +1,33 @@
 export default abstract class ApiService {
-    promise: Promise<any>;
-    data: any;
+    promise: Promise<unknown> | undefined;
+    data: unknown;
     endpoint: string
 
-    getData(): Promise<any> {
+    getData(): Promise<unknown> {
         if (!this.promise) {
-            this.promise = new Promise((resolve: (value: any) => void, reject) => {
-                if (this.data)
-                    resolve(this.data)
-
-                this.loadData(resolve, reject);
-            })
+            this.promise = this.loadData();
         }
         return this.promise
     }
 
-    protected loadData(resolve: (value: any) => void, reject: (reason?: any) => void): void {
-        if (this.endpoint)
-            fetch(this.endpoint)
-                .then((response: Response) => this.setData(response, resolve, reject))
-                .catch((reason) => reject(reason));
+    protected async loadData(): Promise<unknown> {
+        if (!this.endpoint) {
+            throw new Error("API endpoint is not configured.");
+        }
+
+        const response = await fetch(this.endpoint);
+        return this.setData(response);
     }
 
-    protected processData(response: Response): any {
+    protected processData(response: Response): unknown | Promise<unknown> {
         return response.json()
     }
 
-    protected setData(response: Response, resolve: (value: any) => void, reject: (reason?: any) => void) {
+    protected async setData(response: Response): Promise<unknown> {
         if (response.ok) {
-            this.data = this.processData(response);
-            resolve(this.data);
+            this.data = await this.processData(response);
+            return this.data;
         }
-        else {
-            reject(response);
-        }
+        throw response;
     }
 }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import GithubProfile from 'Components/GithubProfile';
+import GithubProfile, { ProfileMetaCloud } from 'Components/GithubProfile';
 import ReposList from 'Components/ReposList';
 import Social from 'Components/Social';
 import { Facefook as Facebook, Github, Instagram, Linkedin, Notion, Youtube } from 'Img/Socialmedia';
@@ -28,6 +28,7 @@ export default function HomePage() {
             </Section>
 
             <Section name="About me">
+                <ProfileMetaCloud />
                 <GithubReadme />
             </Section>
 
@@ -35,7 +36,7 @@ export default function HomePage() {
                 <PageList pages={MARKDOWN_PAGES} />
             </Section>
 
-            <Section name="Stared repositories">
+            <Section name="Starred repositories">
                 <ReposList />
             </Section>
 
