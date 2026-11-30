@@ -9,30 +9,50 @@ quick presentation of my github projects and commercial projects that I have tak
 
 ## Tech stack
 - **React** + **TypeScript**
-- **Create React App** (`react-scripts`) — build / dev-server toolchain (hot reload via webpack-dev-server)
-- **react-router-dom v6** — client-side routing
+- **Vite** — build / dev-server toolchain with hot reload
+- **Vitest** — component tests
+- **react-router-dom v7** — client-side routing
 - **markdown-to-jsx**, **react-markdown**, **marked** — Markdown rendering for content pages in [public/content/](public/content/)
 - **react-syntax-highlighter** + **highlight.js** — code block highlighting
-- **@testing-library/react** + **jest-dom** — component tests
+- **@testing-library/react** + **jest-dom** — component test utilities
 - **gh-pages** — one-command deploy to the `gh-pages` branch
 - GitHub API + [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats) for project cards
 
 ## Requirements
-- **Node.js 18+** and **npm 9+** (CRA 5 / react-scripts works best on these)
+- **Node.js 20+** and **npm 10+**
 - Git (for `gh-pages` deploy)
+
+## Installation
+Install dependencies from the repository root before running build or test commands:
+
+```bash
+npm ci
+```
+
+`npm ci` installs the exact versions from `package-lock.json`, including `typescript`, `vite`, and `vitest`. It also creates the local `.bin` executables used by `npm run build` and `npm run test`.
+
+On Windows, use Command Prompt or PowerShell. If dependencies were previously installed with the old CRA setup, remove `node_modules` and reinstall from the tracked lockfile:
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+npm ci
+npm run build
+npm test
+```
 
 ## Develop (hot reload)
 ```bash
 npm run dev
 ```
-Starts the CRA dev server on [http://localhost:3000](http://localhost:3000) with Fast Refresh — file edits in [src/](src/) reload the browser automatically.
+Starts the Vite dev server on [http://localhost:5173](http://localhost:5173) with Fast Refresh — file edits in [src/](src/) reload the browser automatically.
 
 ### VS Code Dev Container
-Open the repository in VS Code, install the **Dev Containers** extension, then run **Dev Containers: Reopen in Container**. The container uses Node.js 20, restores dependencies with `npm ci`, and forwards the React development server from port 3000.
+Open the repository in VS Code, install the **Dev Containers** extension, then run **Dev Containers: Reopen in Container**. The container uses Node.js 20, restores dependencies with `npm ci`, and forwards the Vite development server from port 5173.
 
 Other useful scripts:
 ```bash
-npm test           # Jest in watch mode
+npm test           # Vitest once
+npm run test:watch # Vitest watch mode
 npm run build      # production bundle in build/
 ```
 

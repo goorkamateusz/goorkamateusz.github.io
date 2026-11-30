@@ -1,18 +1,21 @@
 import React from "react";
+import { vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import GithubProfile, { ProfileMetaCloud } from "./GithubProfile";
 import ReposList from "./ReposList";
+import { githubProfile } from "Services/GithubProfileService";
+import { githubRepos } from "Services/GithubReposService";
 
-jest.mock("Services/GithubProfileService", () => ({
-    githubProfile: { getData: jest.fn() }
+vi.mock("Services/GithubProfileService", () => ({
+    githubProfile: { getData: vi.fn() }
 }));
 
-jest.mock("Services/GithubReposService", () => ({
-    githubRepos: { getData: jest.fn() }
+vi.mock("Services/GithubReposService", () => ({
+    githubRepos: { getData: vi.fn() }
 }));
 
-const profileService = require("Services/GithubProfileService");
-const reposService = require("Services/GithubReposService");
+const profileService = { githubProfile };
+const reposService = { githubRepos };
 
 function createRepo(overrides) {
     return {
